@@ -17,7 +17,7 @@ export const regionSchema = z
     home: citySchema,
     radius: z.number().int().min(1).max(2000),
     nearCountries: z.array(countryCode).min(1).max(100),
-    destinations: z.array(countryCode).length(5),
+    destinations: z.array(countryCode).min(5).max(8),
   })
   .refine(
     (g) =>
@@ -25,6 +25,14 @@ export const regionSchema = z
       !g.destinations.includes(g.home.country),
   );
 export type Region = z.infer<typeof regionSchema>;
+export const DESTINATION_SLOTS = 8;
+// First-run shortlist layout. The UI recomputes nearCountries when locations change.
+export const defaultRegion: Region = {
+  home: { name: "Helmond", country: "NL", lat: 51.48, lon: 5.66 },
+  radius: 300,
+  nearCountries: ["BE", "DE", "LU", "NL"],
+  destinations: ["DE", "FR", "CH", "IT", "ES", "GB", "US", "CA"],
+};
 export const boardSchema = z.object({
   pins: z.record(z.string().max(32), z.string().max(1000)),
   skipGroups: z.array(z.string().max(600)).max(500),

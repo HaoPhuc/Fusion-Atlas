@@ -16,7 +16,7 @@ A dated link shows the evidence behind each role. An explicitly named daily supe
 
 ## Geographic shortlist
 
-Choose **Discover → Choose locations**, select your home city, a radius and five other countries, then apply the layout and start a worldwide search. Three slots cover the radius across national borders. Two cover your home country beyond the radius, with different cities preferred. Each destination receives one slot. A single-country or institution search continues to use the standard results.
+Choose **Discover → Choose locations**, select your home city, a radius and up to eight other countries, then apply the layout and start a worldwide search. Three slots cover the radius across national borders. Two cover your home country beyond the radius, with different cities preferred. Each destination receives one slot. A single-country or institution search continues to use the standard results.
 
 With OpenAlex selected, the quick pass also runs scoped searches for countries with a listed town inside the circle, your home country, and your destinations. Results arrive progressively. Campus cities from reviewed group pages and exact OpenAlex institution records provide approximate straight-line distances. An indexed organization can have multiple campuses. Papers without coordinates can support a foreign-country lead when the personal affiliation supplies a country. Verify the work location and undergraduate eligibility on the group page.
 

@@ -206,6 +206,16 @@
 .recommendation details label {
   margin: 8px 0;
 }
+.outreach textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+.permit-note summary {
+  color: var(--muted);
+}
+.permit-note p:last-child {
+  color: var(--muted);
+}
 .recommended-works p {
   margin: 10px 0;
 }

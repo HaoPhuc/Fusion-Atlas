@@ -1,7 +1,14 @@
 "use client";
 import { useState } from "react";
 import { countries } from "@/lib/countries";
-import { countryName, distance, type City, type Region } from "@/lib/regions";
+import {
+  countryName,
+  DESTINATION_SLOTS,
+  defaultRegion,
+  distance,
+  type City,
+  type Region,
+} from "@/lib/regions";
 import { normalize } from "@/lib/research";
 type Place = City & { search: string; admin: string };
 let gazetteer: Promise<Place[]> | undefined;
@@ -54,8 +61,8 @@ export function RegionSettings({
     setOpen(true);
     setHome(region?.home);
     setQuery(region?.home.name || "");
-    setRadius(region?.radius || 150);
-    setDest(region?.destinations || ["DE", "FR", "US", "CH", "GB"]);
+    setRadius(region?.radius || 300);
+    setDest(region?.destinations || [...defaultRegion.destinations]);
     setMessage("Loading city list…");
     try {
       setPlaces(await cities());
@@ -111,7 +118,9 @@ export function RegionSettings({
                 " km · " +
                 region.destinations.length +
                 " other countries"
-              : "Three nearby groups, two elsewhere at home and five international choices."}
+              : "Three nearby groups, two elsewhere at home and " +
+                DESTINATION_SLOTS +
+                " international choices."}
           </span>
         </div>
         <button
@@ -176,14 +185,14 @@ export function RegionSettings({
             </select>
           </label>
           <div className="destination-fields">
-            {Array.from({ length: 5 }, (_, i) => (
+            {Array.from({ length: DESTINATION_SLOTS }, (_, i) => (
               <label key={i}>
                 Country {i + 1}
                 <select
                   value={dest[i] || ""}
                   onChange={(e) => {
                     const next = Array.from(
-                      { length: 5 },
+                      { length: DESTINATION_SLOTS },
                       (_, j) => dest[j] || "",
                     );
                     next[i] = e.target.value;
@@ -211,11 +220,13 @@ export function RegionSettings({
             <button
               className="primary"
               disabled={
-                !home || !places.length || dest.filter(Boolean).length !== 5
+                !home ||
+                !places.length ||
+                dest.filter(Boolean).length !== DESTINATION_SLOTS
               }
               onClick={save}
             >
-              Apply ten-slot layout
+              {`Apply ${3 + 2 + DESTINATION_SLOTS}-slot layout`}
             </button>
             {region && (
               <button

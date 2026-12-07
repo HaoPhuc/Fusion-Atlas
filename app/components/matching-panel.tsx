@@ -7,12 +7,15 @@ import {
   ArrowUpRight,
   Bookmark,
   Check,
+  Copy,
   RefreshCw,
   SlidersHorizontal,
   UserRound,
 } from "lucide-react";
 import { countries } from "@/lib/countries";
 import { safeUrl } from "@/lib/research";
+import { permitNote } from "@/lib/permit";
+import { outreachFor, type Outreach } from "@/lib/outreach";
 import {
   programmes,
   matchesInstitution,
@@ -136,6 +139,24 @@ export function ProfilePanel({
             </select>
           </label>
           <label>
+            Where you can work
+            <select
+              value={profile.residency}
+              onChange={(e) =>
+                update(
+                  "residency",
+                  e.target.value as StudentProfile["residency"],
+                )
+              }
+            >
+              <option value="eu-eea">EU/EEA citizen</option>
+              <option value="nl-student-permit">
+                Non-EU · Dutch student permit
+              </option>
+              <option value="other">Other situation</option>
+            </select>
+          </label>
+          <label>
             Available from
             <input
               type="date"
@@ -203,9 +224,63 @@ type Props = {
   onFeedback: (c: Recommendation, kind?: FeedbackKind) => void;
   savedKeys: string[];
 };
+function OutreachBlock({
+  c,
+  profile,
+}: {
+  c: Recommendation;
+  profile: StudentProfile;
+}) {
+  const [outreach] = useState<Outreach>(() => outreachFor(c, profile));
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(outreach.draft);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return (
+    <details className="outreach">
+      <summary>Draft outreach message</summary>
+      <p className="small">
+        A starting point built from the evidence on this card. Edit it in your
+        own voice; the app does not send anything or generate addresses.
+      </p>
+      <label>
+        Suggested subject
+        <input
+          readOnly
+          value={outreach.subject}
+          onFocus={(e) => e.target.select()}
+        />
+      </label>
+      <label>
+        Draft
+        <textarea readOnly rows={14} value={outreach.draft} />
+      </label>
+      <button onClick={copy}>
+        <Copy size={14} />
+        {copied ? "Copied" : "Copy draft"}
+      </button>
+      <h4>Ask, in your own words</h4>
+      <ul>
+        {outreach.questions.map((q) => (
+          <li key={q}>{q}</li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 function RecommendationRow({ c, ...p }: Props & { c: Recommendation }) {
   const [url, setUrl] = useState("");
   const v = c.verification;
+  const permit = permitNote(
+    c.person.institutions.find((i) => i.country)?.country,
+    p.studentProfile.residency,
+  );
   return (
     <article className="recommendation" data-person-key={c.person.key}>
       <div className="recommendation-title">
@@ -293,6 +368,15 @@ function RecommendationRow({ c, ...p }: Props & { c: Recommendation }) {
           )}
         </div>
       </div>
+      <details className="permit-note">
+        <summary>Work-authorization check · {permit.short}</summary>
+        <p className="small">{permit.detail}</p>
+        <p className="small">
+          Rules depend on length, pay and whether the placement is part of your
+          degree; confirm with the host and the TU/e international office.
+        </p>
+      </details>
+      <OutreachBlock c={c} profile={p.studentProfile} />
       {v && (
         <details
           className="verification-details"

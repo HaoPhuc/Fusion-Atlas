@@ -23,6 +23,7 @@ import directory from "@/data/organizations.json";
 import { RegionSettings } from "./components/region-settings";
 import {
   blankBoard,
+  defaultRegion,
   makeBoard,
   slots,
   type Board,
@@ -183,7 +184,28 @@ export default function Atlas() {
     const year = new Date().getUTCFullYear();
     try {
       const raw = localStorage.getItem("fusion-atlas-matching-v2");
-      if (raw) setMatching(matchingStateSchema.parse(JSON.parse(raw)));
+      // First run starts from your own region and profile defaults; existing
+      // saved profiles (including a cleared region) are kept as they are.
+      setMatching(
+        matchingStateSchema.parse(
+          raw
+            ? JSON.parse(raw)
+            : {
+                profile: {
+                  region: defaultRegion,
+                  degree: "BSc Applied Physics",
+                  year: "Second year",
+                  skills:
+                    "Python, numerical methods, machine learning basics, data analysis",
+                  interests:
+                    "physics-informed machine learning, AI and robotics for fusion, plasma control",
+                  residency: "nl-student-permit",
+                  style: "computational",
+                  countries: ["NL"],
+                },
+              },
+        ),
+      );
       setMatchingReady(true);
     } catch {
       setError(

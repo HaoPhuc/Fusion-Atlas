@@ -24,6 +24,10 @@ export const studentProfileSchema = z.object({
   year: z.string().max(40).default(""),
   skills: z.string().max(600).default(""),
   interests: z.string().max(600).default(""),
+  // Where you can legally work. Drives the eligibility questions on results.
+  residency: z
+    .enum(["eu-eea", "nl-student-permit", "other"])
+    .default("nl-student-permit"),
   style: z
     .enum([
       "any",
@@ -144,7 +148,17 @@ export const matchingStateSchema = z.object({
 export type MatchingState = z.infer<typeof matchingStateSchema>;
 const aliases: [RegExp, string][] = [
   [
-    /\b(ml|machine learning|neural networks?|deep learning)\b/g,
+    /\b(pinn|pinns|physics[- ]informed (?:neural networks?|machine learning|deep learning|model\w*)|piml)\b/g,
+    "physicsinformed",
+  ],
+  [
+    /\b(rl|reinforcement learning|deep reinforcement)\b/g,
+    "reinforcementlearning",
+  ],
+  [/\b(surrogate models?|reduced[- ]order models?|emulators?)\b/g, "surrogate"],
+  [/\b(robotics?|autonomous systems?|digital twins?)\b/g, "robotics"],
+  [
+    /\b(ml|machine learning|neural networks?|deep learning|ai|artificial intelligence|data[- ]driven|data driven)\b/g,
     "machinelearning",
   ],
   [/\b(mhd|magnetohydrodynamics?)\b/g, "magnetohydrodynamic"],
@@ -196,6 +210,10 @@ const styleTerms = {
     "numerical",
     "gyrokinetic",
     "machinelearning",
+    "physicsinformed",
+    "reinforcementlearning",
+    "surrogate",
+    "robotics",
     "python",
     "algorithm",
   ],
@@ -373,6 +391,10 @@ export function rankCandidates(
         reasons.push(
           "Explicit thesis supervision recorded; undergraduate availability remains unconfirmed.",
         );
+      if (undergraduate)
+        reasons.push(
+          `Official page describes an undergraduate route: ${undergraduate.text.slice(0, 150)}`,
+        );
       if (role)
         reasons.push(`Official-page role evidence: ${role.text.slice(0, 150)}`);
       const gaps = [];
@@ -436,6 +458,7 @@ export function rankCandidates(
         (supervised ? 12 : 0) +
         (role ? 15 : 0) +
         (route ? 5 : 0) +
+        (undergraduate ? 8 : 0) +
         (preferredLocation && state.profile.countries.length ? 4 : 0) +
         (own?.kind === "good" ? 10 : 0) +
         Math.min(matchingFeedback * 2, 6) -
