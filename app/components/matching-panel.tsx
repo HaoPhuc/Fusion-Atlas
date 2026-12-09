@@ -297,14 +297,11 @@ function OutreachBlock({
 function RecommendationRow({ c, ...p }: Props & { c: Recommendation }) {
   const [url, setUrl] = useState("");
   const v = c.verification;
-<<<<<<< HEAD
   const permit = permitNote(
     c.person.institutions.find((i) => i.country)?.country,
     p.studentProfile.residency,
   );
-=======
   const saved = p.savedKeys.some((k) => personHasKey(c.person, k));
->>>>>>> da7f47fe1780785381ed72c99e6a27fd63da03e5
   return (
     <article className="recommendation" data-person-key={c.person.key}>
       <div className="recommendation-title">
@@ -554,11 +551,13 @@ export function Recommendations(p: Props) {
           </select>
         </label>
         <small>
-          {p.studentProfile.roleOrder === "mentor"
-            ? "Look for a named project supervisor or a record of thesis supervision. Check the student level in the linked source."
-            : p.studentProfile.roleOrder === "early"
-              ? "Doctoral researchers and postdocs can discuss their work and point you to the person who approves placements."
-              : "Role labels link to their sources. Ask the group who would supervise you day to day and whether they have time this term."}{" "}
+          {p.studentProfile.roleOrder === "phd"
+            ? "PhD candidates are closest to student work: they often remember what applying was like and can ask their supervisor for you. Their role label links to the source."
+            : p.studentProfile.roleOrder === "mentor"
+              ? "Look for a named project supervisor or a record of thesis supervision. Check the student level in the linked source."
+              : p.studentProfile.roleOrder === "early"
+                ? "Postdocs can discuss their work and point you to the person who approves placements."
+                : "Role labels link to their sources. Ask the group who would supervise you day to day and whether they have time this term."}{" "}
           Other roles remain available.
         </small>
       </div>

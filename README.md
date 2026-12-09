@@ -10,7 +10,7 @@ The interface starts in dark mode. The header offers Light and System and rememb
 
 ## Choose who to approach
 
-**Prioritize contacts** appears above the results in both shortlist layouts. Choose student/project supervisors, doctoral and postdoctoral researchers, research staff and group contacts, or group leaders and faculty. This preference changes which person represents a group and is saved with your profile. The geographic quotas still apply. Expand **Other contacts in this group** on a geographic card to compare named teammates or switch its representative.
+**Prioritize contacts** appears above the results in both shortlist layouts. Choose PhD candidates, student/project supervisors, postdoctoral researchers, research staff and group contacts, or group leaders and faculty. This preference changes which person represents a group and is saved with your profile. The geographic quotas still apply. Expand **Other contacts in this group** on a geographic card to compare named teammates or switch its representative.
 
 A dated link shows the evidence behind each role. An explicitly named daily supervisor on a doctoral project is a lead for asking about mentoring arrangements. Ask separately about undergraduate eligibility, supervision time and who signs off. Career stage, citations and publication volume do not establish someone’s workload. A record with no attributable role is labelled **Role unconfirmed**.
 

@@ -13,7 +13,7 @@ const url = "https://university.example/people/test";
 test("official personal titles distinguish a postdoc, doctoral student and faculty without guessing from a biography", () => {
   for (const [title, kind] of [
     ["Postdoctoral researcher", "early"],
-    ["PhD candidate", "early"],
+    ["PhD candidate", "phd"],
     ["Research scientist", "staff"],
     ["Associate Professor", "leader"],
     ["Project supervisor", "mentor"],
@@ -53,27 +53,32 @@ test("a role preference selects a different member in the same group in both lay
     { country: "NL" },
     now,
   );
-  const lead = (order: "early" | "leader") =>
+  const lead = (order: "phd" | "early" | "leader") =>
     recommendationGroups(candidates, 8, order).find((g) =>
       g.lead.groupName.startsWith("Energy Systems and Control"),
     )!;
-  assert.equal(lead("early").lead.person.name, "Loes Jansen");
+  assert.equal(lead("phd").lead.person.name, "Loes Jansen");
+  assert.notEqual(
+    lead("early").lead.person.name,
+    "Loes Jansen",
+    "a PhD candidate is not a postdoc and must not lead under postdoc priority",
+  );
   assert.ok(
-    lead("early").alternatives.some(
+    lead("phd").alternatives.some(
       (c) => c.person.name === "Matthijs van Berkel",
     ),
   );
   assert.equal(lead("leader").lead.person.name, "Matthijs van Berkel");
   assert.equal(
-    makeBoard(candidates, g, blankBoard, "early").near0.key,
-    lead("early").lead.person.key,
+    makeBoard(candidates, g, blankBoard, "phd").near0.key,
+    lead("phd").lead.person.key,
   );
   assert.ok(
     makeBoard(candidates, g, blankBoard, "mentor").near0.c.roles?.some(
       (r) => r.kind === "mentor",
     ),
   );
-  const skipped = { ...lead("early").lead, hidden: true };
+  const skipped = { ...lead("phd").lead, hidden: true };
   assert.ok(
     !Object.values(
       makeBoard(
@@ -83,7 +88,7 @@ test("a role preference selects a different member in the same group in both lay
         ],
         g,
         blankBoard,
-        "early",
+        "phd",
       ),
     ).some((p) => p.key === skipped.person.key),
   );

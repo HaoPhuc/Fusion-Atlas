@@ -418,10 +418,6 @@ export function rankCandidates(
         reasons.push(
           "Explicit thesis supervision recorded; current availability remains unconfirmed.",
         );
-      if (undergraduate)
-        reasons.push(
-          `Official page describes an undergraduate route: ${undergraduate.text.slice(0, 150)}`,
-        );
       if (role)
         reasons.push(`Official-page role evidence: ${role.text.slice(0, 150)}`);
       const gaps = [];
@@ -502,7 +498,6 @@ export function rankCandidates(
         levelBonus +
         (role ? 15 : 0) +
         (route ? 5 : 0) +
-        (undergraduate ? 8 : 0) +
         (preferredLocation && state.profile.countries.length ? 4 : 0) +
         (own?.kind === "good" ? 10 : 0) +
         Math.min(matchingFeedback * 2, 6) -

@@ -228,6 +228,7 @@ export default function Atlas() {
                   residency: "nl-student-permit",
                   style: "computational",
                   countries: ["NL"],
+                  roleOrder: "phd",
                 },
               },
         ),

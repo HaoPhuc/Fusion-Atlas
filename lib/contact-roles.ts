@@ -1,6 +1,7 @@
 import { normalize } from "./research";
 export const roleOrders = [
   "all",
+  "phd",
   "mentor",
   "early",
   "staff",
@@ -9,8 +10,9 @@ export const roleOrders = [
 export type RoleOrder = (typeof roleOrders)[number];
 export const roleOptions: Record<RoleOrder, string> = {
   all: "All roles · research fit",
+  phd: "PhD candidates first",
   mentor: "Student / project supervisors first",
-  early: "Doctoral and postdoctoral researchers first",
+  early: "Postdoctoral researchers first",
   staff: "Research staff and group contacts first",
   leader: "Group leaders and faculty first",
 };
@@ -27,7 +29,7 @@ const titles: [RoleEvidence["kind"], RegExp, string][] = [
     "Project supervision",
   ],
   [
-    "early",
+    "phd",
     /^(ph ?d|doctoral) (candidate|student|researcher)\b/,
     "Doctoral researcher",
   ],
